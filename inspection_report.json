@@ -1,0 +1,112 @@
+{
+  "file_count": 28,
+  "files_sample": [
+    ".env.local",
+    ".gitignore",
+    "App.tsx",
+    "README.md",
+    "README_VERCEL.md",
+    "api/admin_login.js",
+    "api/ai_recommend.js",
+    "api/health.js",
+    "api/orders.js",
+    "api/products.js",
+    "api/products_id.js",
+    "components/AdminDashboard.tsx",
+    "components/CartDrawer.tsx",
+    "components/Hero.tsx",
+    "components/Navbar.tsx",
+    "components/ProductCard.tsx",
+    "constants.ts",
+    "data/admins.json",
+    "data/orders.json",
+    "data/products.json",
+    "index.html",
+    "index.tsx",
+    "metadata.json",
+    "package.json",
+    "services/geminiService.ts",
+    "tsconfig.json",
+    "types.ts",
+    "vite.config.ts"
+  ],
+  "api_files": [
+    "api/admin_login.js",
+    "api/ai_recommend.js",
+    "api/health.js",
+    "api/orders.js",
+    "api/products.js",
+    "api/products_id.js"
+  ],
+  "api_checks": {
+    "api/admin_login.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": false
+    },
+    "api/ai_recommend.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": true
+    },
+    "api/health.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": true
+    },
+    "api/orders.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": false
+    },
+    "api/products.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": false
+    },
+    "api/products_id.js": {
+      "exists": true,
+      "has_cache_control": true,
+      "starts_with_module_exports": false
+    }
+  },
+  "productcard": {
+    "exists": true,
+    "has_api_whatsapp": false,
+    "has_dynamic_encoding": false,
+    "snippet": "import React from 'react';\nimport { Plus } from 'lucide-react';\nimport { Product } from '../types';\n\ninterface ProductCardProps {\n  product: Product;\n  onAddToCart: (product: Product) => void;\n}\n\nexport const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {\n  return (\n    <div className=\"bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col border border-stone-100 group\">\n      <div className=\"relative h-64 overflow-hidden bg-stone-100\">\n        <img\n          src={product.imageUrl}\n          alt={product.name}\n          className=\"w-full h-full object-cover transition-transform duration-500 group-hover:scale-110\"\n          loading=\"lazy\"\n        />\n        <div className=\"absolute top-2 right-2\">\n           <sp..."
+  },
+  "admin_checks": {
+    "exists": true,
+    "posts_to_api_products": false,
+    "deletes_using_query_id": false,
+    "dispatches_productsUpdated": false
+  },
+  "app_checks": {
+    "has_fetchProducts": false,
+    "listens_productsUpdated": false,
+    "calls_fetch_on_mount": false
+  },
+  "data_checks": {
+    "data/admins.json": {
+      "exists": true,
+      "is_json": true,
+      "size": 63
+    },
+    "data/orders.json": {
+      "exists": true,
+      "is_json": true,
+      "size": 2
+    },
+    "data/products.json": {
+      "exists": true,
+      "is_json": true,
+      "size": 123
+    }
+  },
+  "package_checks": {
+    "has_fs_extra": true,
+    "snippet": "{\n  \"name\": \"krishna-industries\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"@google/genai\": \"^1.30.0\",\n    \"react\": \"^19.2.0\",\n    \"lucide-react\": \"^0.554.0\",\n    \"react-router-dom\": \"^7.9.6\",\n    \"react-dom\": \"^19.2.0\",\n    \"fs-extra\": \"^11.1.1\"\n  },\n  \"devDe"
+  },
+  "products_api_snippet": "const fs = require('fs-extra');\nconst path = require('path');\nconst DATA_DIR = path.join(process.cwd(), 'data');\nconst PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');\n\nmodule.exports = async (req, res) => {\n  res.setHeader(\"Cache-Control\", \"no-store, max-age=0, must-revalidate\");\n  try {\n    await fs.ensureDir(DATA_DIR);\n    if (req.method === 'GET') {\n      const products = await fs.readJson(PRODUCTS_FILE).catch(() => []);\n      return res.status(200).json(products);\n    }\n    if (req.method === 'POST') {\n      const product = req.body;\n      if (!product || !product.id) return res.status(400).json({ error: 'invalid product payload' });\n      const products = await fs.readJson(PRODUCTS_FILE).catch(() => []);\n      const exists = products.find(p => String(p.id) === String(product.id)"
+}
